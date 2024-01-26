@@ -184,6 +184,8 @@ let g:conmenu#shortcut_highlight_group = 'KeyHighlight';
 let g:conmenu#border = 'rounded';
 " relative values: cursor, mouse, win, editor
 let g:conmenu#relative = 'cursor'
+" relative values: NW, NE, SW, SE
+let g:conmenu#anchor = 'NW'
 let g:conmenu#row = get(g:, 'conmenu#row', 0)
 let g:conmenu#col = get(g:, 'conmenu#col', 0)
 

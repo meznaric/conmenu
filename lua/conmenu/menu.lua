@@ -11,6 +11,7 @@ local state = {
 	winId = nil,
 	size = 0,
 	relative = "cursor",
+	anchor = "NW",
 	row = 0,
 	col = 0,
 }
@@ -119,6 +120,7 @@ local function showMenu()
 	state.bufh = vim.api.nvim_create_buf(false, true)
 	local winId = vim.api.nvim_open_win(state.bufh, true, {
 		relative = state.relative,
+		anchor = state.anchor,
 		row = state.row,
 		col = state.col,
 		width = state.maxLength + 3,
@@ -241,6 +243,7 @@ local function open()
 		close()
 	end
 	state.relative = vim.g["conmenu#relative"]
+	state.anchor = vim.g["conmenu#anchor"]
 	state.activeCommands = vim.g["conmenu#default_menu"]
 	state.row = vim.g["conmenu#row"]
 	state.col = vim.g["conmenu#col"]
@@ -255,6 +258,7 @@ local function openCustom(menu, windowOptions)
 		close()
 	end
 	state.relative = windowOptions.relative or vim.g["conmenu#relative"]
+	state.anchor = windowOptions.anchor or vim.g["conmenu#anchor"]
 	state.row = windowOptions.row or vim.g["conmenu#row"]
 	state.col = windowOptions.col or vim.g["conmenu#col"]
 	state.activeCommands = menu
@@ -302,6 +306,7 @@ local function switchItem(change)
 			switchItem(change)
 		end
 	end
+	vim.fn.setpos(".", { 0, state.currentlySelected, 0, 0 })
 	updateRender()
 end
 
