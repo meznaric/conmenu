@@ -133,6 +133,8 @@ local function showMenu()
 	vim.api.nvim_buf_set_name(state.bufh, "conmenu")
 	vim.api.nvim_buf_set_option(state.bufh, "buftype", "nofile")
 	vim.api.nvim_buf_set_option(state.bufh, "filetype", "conmenu")
+	-- TODO: Expose cursorline as option
+	vim.api.nvim_buf_set_option(state.bufh, "cursorline", true)
 
 	vim.api.nvim_buf_set_keymap(state.bufh, "n", "<LeftMouse>", "", {
 		noremap = true,
